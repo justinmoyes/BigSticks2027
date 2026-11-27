@@ -4,7 +4,7 @@
   --color-courses: #e7dfd3;
   --color-ink: #1f1a15;
   --color-focus: #765321;
-  --hero-scroll-height: 330svh;
+  --hero-scroll-height: 370svh;
   --trophy-size: clamp(18.75rem, 53.75vmin, 46.25rem);
   --highlight-size: clamp(2rem, 6vmin, 4.5rem);
   --highlight-colour: 255, 247, 215;
@@ -14,7 +14,7 @@
 
 * { box-sizing: border-box; }
 html { font-family: Georgia, "Times New Roman", serif; line-height: 1.5; scroll-behavior: smooth; }
-body { min-height: 100vh; margin: 0; color: var(--color-ink); background: var(--color-hero); overflow-x: hidden; }
+body { min-height: 100vh; margin: 0; color: var(--color-ink); background: var(--color-hero); overflow-x: hidden; overflow-x: clip; }
 a { color: inherit; }
 a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 
@@ -22,11 +22,11 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .skip-link:focus { transform: translateY(0); }
 
 .scroll-hero { height: var(--hero-scroll-height); background: var(--color-hero); }
-.hero-stage { position: sticky; top: 0; display: grid; width: 100%; height: 100svh; height: 100dvh; overflow: clip; place-items: center; isolation: isolate; }
+.hero-stage { position: sticky; top: 0; display: grid; width: 100%; height: 100vh; height: 100svh; place-items: center; isolation: isolate; }
 .hero-trophy, .hero-highlight, .hero-title { grid-area: 1 / 1; }
-.hero-trophy { width: var(--trophy-size); max-width: 78vw; height: auto; transform: scale(var(--trophy-scale, 1)); transform-origin: center; opacity: var(--trophy-opacity, 1); will-change: transform, opacity; }
-.hero-highlight { width: var(--highlight-size); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(var(--highlight-colour), var(--highlight-core-opacity)) 0%, rgba(var(--highlight-colour), var(--highlight-halo-opacity)) 24%, rgba(var(--highlight-colour), 0) 72%); opacity: var(--highlight-opacity, 0); transform: scale(var(--highlight-scale, 0.15)); will-change: transform, opacity; }
-.hero-title { display: grid; width: min(90vw, 70rem); gap: clamp(0.7rem, 2vmin, 1.4rem); text-align: center; opacity: var(--title-opacity, 0); transform: translateY(var(--title-offset, 1rem)); will-change: transform, opacity; }
+.hero-trophy { width: var(--trophy-size); max-width: 78vw; height: auto; transform: translate3d(0, 0, 0) scale(1); transform-origin: center; opacity: 1; backface-visibility: hidden; will-change: transform, opacity; }
+.hero-highlight { width: var(--highlight-size); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(var(--highlight-colour), var(--highlight-core-opacity)) 0%, rgba(var(--highlight-colour), var(--highlight-halo-opacity)) 24%, rgba(var(--highlight-colour), 0) 72%); opacity: 0; transform: translate3d(0, 0, 0) scale(0.15); backface-visibility: hidden; will-change: transform, opacity; }
+.hero-title { display: grid; width: min(90vw, 70rem); gap: clamp(0.7rem, 2vmin, 1.4rem); text-align: center; opacity: 0; transform: translate3d(0, 1rem, 0); will-change: transform, opacity; }
 .hero-title h1, .hero-title p { margin: 0; }
 .hero-title h1 { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: clamp(1.04rem, 1.82vw, 1.625rem); font-weight: 500; letter-spacing: 0.24em; line-height: 1.15; white-space: nowrap; }
 .hero-title p { font-family: Baskerville, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-size: clamp(2.1rem, 8vw, 9rem); font-weight: 400; letter-spacing: 0.015em; line-height: 0.9; white-space: nowrap; }
@@ -39,4 +39,63 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
   .hero-stage { position: relative; }
   .hero-trophy, .hero-highlight { display: none; }
   .hero-title { opacity: 1; transform: none; }
+}
+
+@supports (animation-timeline: scroll()) and (view-timeline-name: --hero-timeline) {
+  .scroll-timeline-ready .scroll-hero { view-timeline-name: --hero-timeline; view-timeline-axis: block; }
+
+  .scroll-timeline-ready .hero-trophy {
+    animation: trophy-scroll 1ms linear both;
+    animation-timeline: --hero-timeline;
+    animation-range: cover 0% cover 100%;
+  }
+
+  .scroll-timeline-ready .hero-highlight {
+    animation: highlight-scroll 1ms linear both;
+    animation-timeline: --hero-timeline;
+    animation-range: cover 0% cover 100%;
+  }
+
+  .scroll-timeline-ready .hero-title {
+    animation: title-scroll 1ms linear both;
+    animation-timeline: --hero-timeline;
+    animation-range: cover 0% cover 100%;
+  }
+}
+
+@keyframes trophy-scroll {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  17.04% { opacity: 1; transform: translate3d(0, 0, 0) scale(0.914); }
+  34.07% { opacity: 1; transform: translate3d(0, 0, 0) scale(0.693); }
+  44.30% { opacity: 1; transform: translate3d(0, 0, 0) scale(0.4994); }
+  45.93% { opacity: 0.651; transform: translate3d(0, 0, 0) scale(0.462); }
+  47.70% { opacity: 0.394; transform: translate3d(0, 0, 0) scale(0.426); }
+  49.41% { opacity: 0.216; transform: translate3d(0, 0, 0) scale(0.387); }
+  51.11% { opacity: 0.102; transform: translate3d(0, 0, 0) scale(0.348); }
+  52.81% { opacity: 0.037; transform: translate3d(0, 0, 0) scale(0.307); }
+  54.52% { opacity: 0.008; transform: translate3d(0, 0, 0) scale(0.266); }
+  57.04%, 100% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.2); }
+}
+
+@keyframes highlight-scroll {
+  0%, 45.93% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.2); }
+  47.70% { opacity: 0.529; transform: translate3d(0, 0, 0) scale(0.623); }
+  49.41% { opacity: 0.829; transform: translate3d(0, 0, 0) scale(0.863); }
+  51.11% { opacity: 0.963; transform: translate3d(0, 0, 0) scale(0.97); }
+  52.81% { opacity: 0.999; transform: translate3d(0, 0, 0) scale(0.999); }
+  53.67% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  55.37% { opacity: 0.687; transform: translate3d(0, 0, 0) scale(1); }
+  57.04% { opacity: 0.448; transform: translate3d(0, 0, 0) scale(1); }
+  59.63% { opacity: 0.203; transform: translate3d(0, 0, 0) scale(1); }
+  63.89% { opacity: 0.025; transform: translate3d(0, 0, 0) scale(1); }
+  68.15%, 100% { opacity: 0; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes title-scroll {
+  0%, 59.63% { opacity: 0; transform: translate3d(0, 18px, 0); }
+  61.33% { opacity: 0.349; transform: translate3d(0, 11.72px, 0); }
+  63.89% { opacity: 0.704; transform: translate3d(0, 5.33px, 0); }
+  66.44% { opacity: 0.898; transform: translate3d(0, 1.84px, 0); }
+  69.85% { opacity: 0.992; transform: translate3d(0, 0.14px, 0); }
+  72.41%, 100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
