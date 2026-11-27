@@ -21,6 +21,20 @@
 - Update the title and description metadata when page content changes.
 - Prefer small, maintainable changes over premature abstractions.
 
+## Responsive design requirements
+
+- The entire website must be responsive.
+- Design from a 1920x1080 desktop reference and support larger resolutions.
+- Design from a 1080x1920 portrait mobile reference.
+- Use fluid layouts, responsive typography, and viewport-relative sizing rather than fixed screen resolutions.
+- Support tablets and intermediate screen sizes.
+- Prevent unintended horizontal scrolling.
+- Support both mouse scrolling and native mobile touch scrolling.
+- Maintain accessibility and performance.
+- Use relative asset paths.
+- Do not add a traditional header or navigation bar.
+- A floating hamburger menu will be introduced later as an overlay, independent of page sections and document flow. Do not implement it yet.
+
 ## Verification
 
 - Preview locally with `python -m http.server 8000` from the project root.
