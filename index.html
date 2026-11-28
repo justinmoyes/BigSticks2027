@@ -22,8 +22,36 @@
           </div>
         </div>
       </section>
-      <section class="courses" id="courses" aria-labelledby="courses-heading">
-        <h2 id="courses-heading">Courses</h2>
+      <section class="courses" id="courses" aria-label="Courses">
+        <div class="courses-composition">
+          <ul class="courses-grid" role="list">
+            <li class="course-card">
+              <picture>
+                <source media="(orientation: portrait) and (max-aspect-ratio: 4 / 3)" srcset="assets/images/courses/01-tieke-mobile.jpg">
+                <img class="course-card__image" src="assets/images/courses/01-tieke-desktop.jpg" alt="Tieke golf course" loading="lazy" decoding="async">
+              </picture>
+            </li>
+            <li class="course-card">
+              <picture>
+                <source media="(orientation: portrait) and (max-aspect-ratio: 4 / 3)" srcset="assets/images/courses/02-whangamata-mobile.jpg">
+                <img class="course-card__image" src="assets/images/courses/02-whangamata-desktop.jpg" alt="Whangamata golf course" loading="lazy" decoding="async">
+              </picture>
+            </li>
+            <li class="course-card">
+              <picture>
+                <source media="(orientation: portrait) and (max-aspect-ratio: 4 / 3)" srcset="assets/images/courses/03-tairua-mobile.jpg">
+                <img class="course-card__image" src="assets/images/courses/03-tairua-desktop.jpg" alt="Tairua golf course" loading="lazy" decoding="async">
+              </picture>
+            </li>
+            <li class="course-card">
+              <picture>
+                <source media="(orientation: portrait) and (max-aspect-ratio: 4 / 3)" srcset="assets/images/courses/04-the-dunes-mobile.jpg">
+                <img class="course-card__image" src="assets/images/courses/04-the-dunes-desktop.jpg" alt="The Dunes golf course" loading="lazy" decoding="async">
+              </picture>
+            </li>
+          </ul>
+          <p class="courses-note"><em>*courses subject to change</em></p>
+        </div>
       </section>
     </main>
   </body>
