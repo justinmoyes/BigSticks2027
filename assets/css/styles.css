@@ -17,6 +17,11 @@
   --courses-grid-gap: 1.5rem;
   --courses-outer-padding: 1.5rem;
   --courses-note-gap: 1rem;
+  --courses-content-width: calc((var(--course-card-height) * 16 / 9) + (var(--courses-grid-gap) * 3));
+  --transportation-horizontal-clearance: var(--courses-outer-padding);
+  --transportation-vertical-clearance: 1.5rem;
+  --transportation-card-corner: 1.25rem;
+  --transportation-card-aspect-ratio: 16 / 9;
 }
 
 * { box-sizing: border-box; }
@@ -44,6 +49,10 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 .course-card picture, .course-card__image { display: block; width: 100%; height: 100%; }
 .course-card__image { object-fit: contain; border-radius: var(--course-card-corner); }
 .courses-note { margin: 0; color: var(--color-ink); font-size: 0.75rem; line-height: 1.4; text-align: center; }
+.transportation { display: grid; width: 100%; height: 100svh; padding: var(--transportation-vertical-clearance) var(--transportation-horizontal-clearance); background: var(--color-hero); place-items: center; }
+.transportation-card { width: min(var(--courses-content-width), calc(100vw - (var(--transportation-horizontal-clearance) * 2)), calc((100svh - (var(--transportation-vertical-clearance) * 2)) * 16 / 9)); aspect-ratio: var(--transportation-card-aspect-ratio); overflow: hidden; border-radius: var(--transportation-card-corner); }
+.transportation-card picture, .transportation-card__image { display: block; width: 100%; height: 100%; border-radius: inherit; }
+.transportation-card__image { object-fit: contain; }
 
 @media (orientation: portrait) and (max-aspect-ratio: 4 / 3) {
   :root {
@@ -51,13 +60,23 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
     --courses-grid-gap: 10px;
     --courses-outer-padding: 10px;
     --course-mobile-card-width: min(100%, calc(56.25svh - 28.125px));
+    --courses-portrait-grid-width: calc(100% - (var(--courses-outer-padding) * 2));
+    --courses-portrait-card-width-for-spacing: min(var(--courses-portrait-grid-width), calc(56.25svh - 28.125px));
+    --courses-portrait-grid-content-height: calc((var(--courses-portrait-card-width-for-spacing) * 16 / 9) + (var(--courses-grid-gap) * 3));
+    --courses-portrait-top-spacing: max(0px, calc(32px - var(--courses-outer-padding) - max(0px, (100svh - (var(--courses-outer-padding) * 2) - var(--courses-portrait-grid-content-height)) / 2)));
+    --courses-content-width: var(--course-mobile-card-width);
+    --transportation-horizontal-clearance: var(--courses-outer-padding);
+    --transportation-vertical-clearance: 32px;
+    --transportation-card-corner: 12px;
+    --transportation-card-aspect-ratio: 9 / 16;
   }
 
-  .courses { display: block; height: auto; padding: 0; }
+  .courses { display: block; height: auto; padding: var(--courses-portrait-top-spacing) 0 0; }
   .courses-composition { display: block; width: 100%; max-width: none; }
   .courses-grid { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100svh; gap: var(--courses-grid-gap); padding: var(--courses-outer-padding); }
   .course-card { width: var(--course-mobile-card-width); height: auto; min-height: 0; aspect-ratio: var(--course-mobile-card-aspect-ratio); }
   .courses-note { padding: 0.75rem 1rem 1.25rem; }
+  .transportation-card { width: min(var(--courses-content-width), calc(100vw - (var(--transportation-horizontal-clearance) * 2)), calc((100svh - (var(--transportation-vertical-clearance) * 2)) * 9 / 16)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
