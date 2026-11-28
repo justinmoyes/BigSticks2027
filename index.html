@@ -3,11 +3,12 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="PFC Big Sticks 2027, Coromandel golf courses, transportation and accommodation.">
+    <meta name="description" content="PFC Big Sticks 2027, Coromandel golf, transportation, accommodation and the ultimate prize.">
     <meta name="robots" content="index, follow">
-    <title>PFC Big Sticks 2027 | Coromandel</title>
+    <title>PFC Big Sticks 2027 | Coromandel | The Ultimate Prize</title>
     <link rel="stylesheet" href="assets/css/styles.css">
     <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/trophy-rotation.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#courses">Skip hero animation</a>
@@ -78,6 +79,49 @@
             </picture>
           </div>
         </article>
+      </section>
+      <section class="ultimate-prize" id="ultimate-prize" aria-labelledby="ultimate-prize-title">
+        <div class="ultimate-prize__composition">
+          <header class="ultimate-prize__opening">
+            <h2 id="ultimate-prize-title">THE ULTIMATE PRIZE</h2>
+            <p class="ultimate-prize__lead">Play for glory.<br>Win for eternity.</p>
+          </header>
+          <div class="ultimate-prize__interactive-group">
+            <div class="ultimate-prize__trophy-stage">
+              <video
+                class="ultimate-prize__video"
+                id="trophy-rotation-video"
+                src="assets/images/trophy-rotating/trophy-rotating-scrub.mp4"
+                width="1280"
+                height="720"
+                preload="auto"
+                muted
+                playsinline
+                aria-label="Rotatable view of the Big Sticks competition trophy"
+              ></video>
+            </div>
+            <div class="ultimate-prize__rotation-control">
+              <label class="visually-hidden" for="trophy-rotation-slider">Rotate the trophy</label>
+              <input
+                class="ultimate-prize__slider"
+                id="trophy-rotation-slider"
+                type="range"
+                min="0"
+                max="239"
+                value="0"
+                step="1"
+                aria-describedby="trophy-rotation-value"
+                disabled
+              >
+              <output class="visually-hidden" id="trophy-rotation-value" for="trophy-rotation-slider">Frame 0 of 239, 0 degrees</output>
+            </div>
+            <p class="ultimate-prize__instruction">Rotate to reveal the legacy.</p>
+          </div>
+          <div class="ultimate-prize__closing-group">
+            <p class="ultimate-prize__supporting">Past champions. Timeless glory.</p>
+            <p class="ultimate-prize__closing">Earn your place among legends.</p>
+          </div>
+        </div>
       </section>
     </main>
   </body>
