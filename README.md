@@ -24,6 +24,11 @@ This project needs no package installation. From the project root, run:
 python -m http.server 8000
 ```
 
+Or for local mobile run
+```powershell
+py -m http.server 8000 --bind 0.0.0.0
+```
+
 Then open [http://localhost:8000](http://localhost:8000) in a browser. Stop the server with `Ctrl+C`.
 
 ## Deployment to GitHub Pages
